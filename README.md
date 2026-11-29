@@ -25,6 +25,7 @@ plus the VS Code, MCP, and GitHub configuration below.
 ## Flow
 
 ```text
+designer   show ticket <ID>, suggest a solution   in chat only: no files, no branch
 designer   /fetch-ado-item itemId=<ID>    ADO -> work-items/<id>-<slug>/ado-context.md
 designer   /solution-design itemId=<ID>   options -> your choice -> design files
 reviewer   review the design of <ID>      findings, no edits
@@ -33,10 +34,12 @@ reviewer   review the implementation      findings, no edits
 git-agent  push and open a draft PR       draft PR through GitHub MCP
 ```
 
-Or, after you choose an option, let `design-loop` write the design in a loop:
+Or use `design-loop`. Without a chosen option, it gets the options and stops. With one, it writes
+the design in a loop:
 
 ```text
-designer     @designer design work item <ID>                      options -> stop
+design-loop  @design-loop fetch and design work item <ID>         snapshot and options in one
+                                                                  designer run -> stop
 design-loop  @design-loop design work item <ID> with option <N>      the whole design
              @design-loop design AC-4 of work item <ID> with option <N>   only the named ACs
              designer writes -> structure check -> reviewer applies each domain skill's

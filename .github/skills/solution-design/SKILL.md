@@ -10,12 +10,14 @@ Design answers what and why before code. Input: an ADO work item or a written re
 
 ## 1. Context
 
-- ADO item: read `ado-context.md`. If it is missing, run
-  [fetch-ado-item](../fetch-ado-item/SKILL.md) and continue. Its acceptance criteria drive the
-  design.
+- ADO item: read `ado-context.md`. If it is missing, use
+  [fetch-ado-item](../fetch-ado-item/SKILL.md) and continue: Read mode for options only, Save mode
+  before you write design files. The ticket's acceptance criteria drive the design. Do not fetch
+  the ticket again if this run already did, unless you now need to save it.
 - Written requirement: label it human-provided. Do not create `ado-context.md`.
 - Feature or Epic: ask for the child item to design.
-- Work on branch `work-item/<id>-<slug>` ([git-workflow](../git-workflow/SKILL.md)).
+- Before you write files, be on the work item's branch ([git-workflow](../git-workflow/SKILL.md)).
+  Options alone need no branch.
 
 ## 2. Options, then wait
 

@@ -22,7 +22,7 @@ dirty. When a step ends, print one row of this table, and repeat the whole table
 
 ## Start
 
-1. Find `work-items/<ID>-*/`. Check: the branch `work-item/<ID>-<slug>` and an empty
+1. Find `work-items/<ID>-*/`. Check: a `work-item/<ID>-*` branch and an empty
    `git status --porcelain`. Any check fails: report it and stop.
 2. **Scope.** Take the mode from the request. Do not guess one: a request that fits none, or more
    than one, stops with `NEEDS HUMAN`.

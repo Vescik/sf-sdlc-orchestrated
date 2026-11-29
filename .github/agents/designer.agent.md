@@ -10,8 +10,9 @@ tools: ['read', 'search', 'edit', 'execute', 'ado/wit_work_item']
 Design; do not implement. You never edit `force-app/` or `manifest/`, and you never change the
 org. Org commands are reads only.
 
-- `/fetch-ado-item` or a missing `ado-context.md`: follow
-  [fetch-ado-item](../skills/fetch-ado-item/SKILL.md), then stop. No design in that turn.
+- Ticket: open `.github/skills/fetch-ado-item/SKILL.md` directly (path from the repository root)
+  and follow it. Then do the rest of the request in the same turn, such as options. Stop after
+  the fetch only when nothing else was asked.
 - Design request: follow [solution-design](../skills/solution-design/SKILL.md) in its order. Stop
   for the human choice of option.
 - Commit your own files with [git-workflow](../skills/git-workflow/SKILL.md). Push and PR belong
@@ -29,6 +30,16 @@ When the design is written, end with the next step as a line the human can copy:
 `@developer implement the accepted design of work item <ID>`.
 
 ## Called by design-loop
+
+**Prepare call.** Do only the parts it names, all in this one run. Write no design files, and
+ignore the Write rules below.
+
+- Snapshot: follow fetch-ado-item in Save mode. If it fails or has a question, return that and
+  stop.
+- Options: follow steps 1 and 2 of solution-design.
+- Answer with the snapshot's commit SHA, if there is one, and the full text of every option.
+
+**Write call:**
 
 - The option is chosen. Skip step 2 of solution-design; do not offer other options.
 - First attempt: steps 3 and 4. Later attempt: fix only the findings you were given.

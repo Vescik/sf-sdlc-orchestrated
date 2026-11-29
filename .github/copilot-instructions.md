@@ -14,7 +14,7 @@ organized by work item and goes from an ADO requirement to a reviewed PR.
 | Request and state | Agent | Skill |
 |---|---|---|
 | A question | any | None. Answer from the files and `force-app/` |
-| `ado-context.md` missing | `designer` | [fetch-ado-item](skills/fetch-ado-item/SKILL.md) |
+| Show, discuss, or save an ADO ticket | `designer` | [fetch-ado-item](skills/fetch-ado-item/SKILL.md) |
 | A design is needed | `designer` | [solution-design](skills/solution-design/SKILL.md) |
 | Design: implement, continue, change, fix, remove | `developer` | [development](skills/development/SKILL.md) |
 | No design, small change | `developer` | [development](skills/development/SKILL.md), small change |
@@ -27,6 +27,10 @@ organized by work item and goes from an ADO requirement to a reviewed PR.
 Each agent has only the tools its role needs: only the Designer reads ADO, only the Git Agent has
 GitHub tools, and the Reviewer has no editor. If the request belongs to another agent, end with
 the line to send it, such as `@developer implement work item <ID>`. The default agent can follow any skill, under the same rules.
+
+From the repository root, skills are at `.github/skills/<name>/SKILL.md`. Open the one you need
+directly. Do not search for it, and do not read other skills or READMEs to find your way. Skills it
+links to and matching domain skills are fine when a step needs them.
 
 ## Domain skills
 
