@@ -13,7 +13,8 @@ name stays the same when the ADO title changes. Files appear when their step run
 | `org-changes.md` | development, deployment | Append-only log of org mutations: date, operation, scope, result, job ID |
 
 When a work item is done, move lessons from `decisions.md` to `docs/package-constraints.md` or
-`docs/package-concept.md`. The folder stays as the record.
+`docs/package-concept.md`. For lessons about how a business area works, ask `@designer` to update its
+domain skill. The folder stays as the record.
 
 `design-loop` and `dev-loop` write no files of their own. Their step log is in the chat and in
 their final report.

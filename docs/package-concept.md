@@ -1,10 +1,11 @@
 # Kantata SX package concept
 
-The domain map of the `KimbleOne__` package as we use it: main objects, how they relate, and which
-business processes run on them. Designs read this file first.
+A short map of the `KimbleOne__` package as we use it: main objects and how they connect business
+areas. How an area works belongs in its domain skill, listed in
+[copilot-instructions.md](../.github/copilot-instructions.md#domain-skills), not here.
 
-Add a section per area when a work item teaches you something about it. Name the evidence
-(org observation, vendor documentation and version, or work item).
+Add an object when a work item teaches you something about it. Name the evidence (org observation,
+vendor documentation and version, or work item).
 
 ## Objects
 

@@ -21,8 +21,10 @@ Design answers what and why before code. Input: an ADO work item or a written re
 
 ## 2. Options, then wait
 
-Read `docs/package-concept.md`, `docs/package-constraints.md`, and the related source in
-`force-app/`. Present two or three options (one if there is no real choice, and say why):
+First read the matching domain skills (Domain skills in `.github/copilot-instructions.md`), so the
+options fit how the process works. Then read `docs/package-concept.md`,
+`docs/package-constraints.md`, and the related source in `force-app/`. Present two or three
+options (one if there is no real choice, and say why):
 approach, components, risks including package impact, and facts still to confirm. Recommend one.
 Ask at most three business questions. Stop for the choice.
 
@@ -34,8 +36,8 @@ cover only those ACs, and the rest of the design stays as it is.
 
 ## 3. Confirm facts
 
-Apply the Design section of each matching domain skill (table in the workspace instructions), and
-write the design so that its Design check passes.
+If the chosen option affects another area, read its domain skill too. Apply the Design section of
+each matching skill, and write the design so that its Design check passes, when it has them.
 List the questions the chosen option depends on. Read only what answers them: `force-app/` first,
 the org only for what it does not show. Mark an open one `[UNVERIFIED]`. If the option cannot
 work, report why and revise. Never switch silently.

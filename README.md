@@ -12,14 +12,14 @@ plus the VS Code, MCP, and GitHub configuration below.
 | Path | Purpose |
 |---|---|
 | `.github/copilot-instructions.md` | Routing, tools, org access, confirmations |
-| `.github/skills/` | `fetch-ado-item`, `solution-design`, `development`, `deployment`, `git-workflow`, `design-loop` (run only by `design-loop`), `development-loop` (run only by `dev-loop`) |
+| `.github/skills/` | `fetch-ado-item`, `solution-design`, `development`, `deployment`, `git-workflow`, `create-domain-skill`, `design-loop` (run only by `design-loop`), `development-loop` (run only by `dev-loop`) |
 | `.github/agents/` | `designer`, `developer`, `reviewer`, `git-agent`, `design-loop`, `dev-loop`, each with only its tools |
-| `.github/skills/user-access/` | Domain skill: permission sets and Permission records. Domain skills are listed in `copilot-instructions.md`; new ones start from `docs/domain-skill-template.md` |
+| `.github/skills/user-access/` | Domain skill: permission sets and Permission records. Domain skills are listed in `copilot-instructions.md`. See [Domain skills](#domain-skills) |
 | `.github/instructions/` | Package boundaries, Apex rules, Flow rules |
 | `.mcp.json` | `ado` (Azure DevOps) and `github` MCP servers, read by the Copilot harness |
 | `.vscode/settings.json` | Skills on, read-only commands auto-approved, everything else asks |
 | `work-items/` | One folder per work item. See its README |
-| `docs/` | Package concept and constraints, filled by the team |
+| `docs/` | Package concept and constraints, filled by the team, and the domain skill template |
 | `force-app/`, `manifest/` | Salesforce DX source |
 
 ## Flow
@@ -79,6 +79,23 @@ reported as blocked, not fixed.
 
 The Copilot harness has no handoff buttons. Each agent ends with the next line to send, such as
 `@developer implement the accepted design of work item <ID>`. You check it and send it.
+
+## Domain skills
+
+A domain skill explains how one business area works in our org, such as invoicing or time tracking.
+Agents read the matching ones before they answer, suggest, design, build, or review.
+
+```text
+designer   @designer create a domain skill for invoicing. Start from <Flows, objects, documents>
+             reads the sources -> writes a draft -> asks up to 10 questions
+you        answer with someone who knows the process, and give their role
+designer   @designer update the invoicing domain skill with these answers: <answers>
+you        @designer the invoicing domain skill is correct, confirmed by <role>
+```
+
+A skill stays `Status: draft` until a human says it is correct. Agents use a draft only as a lead.
+Do not put client data in a skill. When a change affects how the process works, update the skill in
+the same pull request.
 
 ## Setup
 
