@@ -10,17 +10,21 @@ Design answers what and why before code. Input: an ADO work item or a written re
 
 ## 1. Context
 
-- ADO item: read `ado-context.md`. If it is missing, run
-  [fetch-ado-item](../fetch-ado-item/SKILL.md) and continue. Its acceptance criteria drive the
-  design.
+- ADO item: read `ado-context.md`. If it is missing, use
+  [fetch-ado-item](../fetch-ado-item/SKILL.md) and continue: Read mode for options only, Save mode
+  before you write design files. The ticket's acceptance criteria drive the design. Do not fetch
+  the ticket again if this run already did, unless you now need to save it.
 - Written requirement: label it human-provided. Do not create `ado-context.md`.
 - Feature or Epic: ask for the child item to design.
-- Work on branch `work-item/<id>-<slug>` ([git-workflow](../git-workflow/SKILL.md)).
+- Before you write files, be on the work item's branch ([git-workflow](../git-workflow/SKILL.md)).
+  Options alone need no branch.
 
 ## 2. Options, then wait
 
-Read `docs/package-concept.md`, `docs/package-constraints.md`, and the related source in
-`force-app/`. Present two or three options (one if there is no real choice, and say why):
+First read the matching domain skills (Domain skills in `.github/copilot-instructions.md`), so the
+options fit how the process works. Then read `docs/package-concept.md`,
+`docs/package-constraints.md`, and the related source in `force-app/`. Present two or three
+options (one if there is no real choice, and say why):
 approach, components, risks including package impact, and facts still to confirm. Recommend one.
 Ask at most three business questions. Stop for the choice.
 
@@ -32,8 +36,8 @@ cover only those ACs, and the rest of the design stays as it is.
 
 ## 3. Confirm facts
 
-Apply the Design section of each matching domain skill (table in the workspace instructions), and
-write the design so that its Design check passes.
+If the chosen option affects another area, read its domain skill too. Apply the Design section of
+each matching skill, and write the design so that its Design check passes, when it has them.
 List the questions the chosen option depends on. Read only what answers them: `force-app/` first,
 the org only for what it does not show. Mark an open one `[UNVERIFIED]`. If the option cannot
 work, report why and revise. Never switch silently.

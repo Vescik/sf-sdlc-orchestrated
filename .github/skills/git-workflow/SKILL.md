@@ -11,6 +11,11 @@ description: Branches, commits, sync, conflicts, push, and pull requests for wor
 unrelated branch, create or switch to the right one yourself and continue. Never commit work item
 changes to `main`.
 
+A work item has one branch. Before you create one, run
+`git branch --all --list "*work-item/<id>-*"` and reuse the match, even if its slug differs from
+the title or folder. A local branch and its remote copy count as one. If there is more than one,
+stay on it if you are already on one of them; otherwise ask. Create a new branch from `main`.
+
 ## Commit
 
 - Commit each coherent, verified result yourself; no separate request is needed.

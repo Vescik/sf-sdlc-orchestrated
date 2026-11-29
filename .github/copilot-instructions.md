@@ -8,13 +8,14 @@ organized by work item and goes from an ADO requirement to a reviewed PR.
 
 1. **Find the work item.** Take the ID from the request or the branch `work-item/<id>-<slug>`. Its
    folder is `work-items/<id>-<slug>/`. No match or more than one: ask, unless you are fetching a
-   new item.
+   new item. Questions and domain skills need no work item.
 2. **Take the matching route.**
 
 | Request and state | Agent | Skill |
 |---|---|---|
-| A question | any | None. Answer from the files and `force-app/` |
-| `ado-context.md` missing | `designer` | [fetch-ado-item](skills/fetch-ado-item/SKILL.md) |
+| A question | any | Matching domain skills, if any. Then answer from the files and `force-app/` |
+| Create, update, or confirm a domain skill | `designer` | [create-domain-skill](skills/create-domain-skill/SKILL.md) |
+| Show, discuss, or save an ADO ticket | `designer` | [fetch-ado-item](skills/fetch-ado-item/SKILL.md) |
 | A design is needed | `designer` | [solution-design](skills/solution-design/SKILL.md) |
 | Design: implement, continue, change, fix, remove | `developer` | [development](skills/development/SKILL.md) |
 | No design, small change | `developer` | [development](skills/development/SKILL.md), small change |
@@ -28,19 +29,33 @@ Each agent has only the tools its role needs: only the Designer reads ADO, only 
 GitHub tools, and the Reviewer has no editor. If the request belongs to another agent, end with
 the line to send it, such as `@developer implement work item <ID>`. The default agent can follow any skill, under the same rules.
 
+From the repository root, skills are at `.github/skills/<name>/SKILL.md`. Open the one you need
+directly. Do not search for it, and do not read other skills or READMEs to find your way. Skills it
+links to and matching domain skills are fine when a step needs them.
+
 ## Domain skills
 
-Domain skills hold the rules of one area. Apply each skill whose trigger matches the change: its
-Design section in design, its Design check in the design check, its Implementation section in
-implementation, and its Review section in review.
+Domain skills explain how one area works here, and can hold rules for it. Read each skill whose
+trigger matches the request before you answer, suggest, design, build, or review. Read the skill
+of a connected area only if the request affects that area too. Never load them all.
+
+- **Rule sections.** A skill may also have Design, Design check, Implementation, and Review
+  sections. Apply the one for your step. A missing section means there are no extra rules, not
+  that something is wrong.
+- **Drafts.** If a skill says `Status: draft`, use it as a lead. Check what you rely on against its
+  source and say that the skill is a draft. Never treat `[UNVERIFIED]` as a fact.
+- **Conflicts.** Metadata shows what the org does now. A domain skill says what should happen. If
+  they disagree, report both and ask which is right when it affects the result. Either one can be
+  wrong. `MP-MAP-001` still decides how the package itself behaves.
+- **Updates.** If a change makes a domain skill wrong, name what is out of date in your report. Do
+  not change the skill unless the human asks.
 
 | Skill | Trigger |
 |---|---|
 | [user-access](skills/user-access/SKILL.md) | New or changed object, field, Apex entry point, LWC, tab, record type, or custom permission |
 
-To add a domain skill: copy [the template](../docs/domain-skill-template.md) to
-`skills/<name>/SKILL.md`, fill it in, and add one row here. `design-loop`, `dev-loop`, and the
-Reviewer pick it up from this table.
+To add or update one, follow [create-domain-skill](skills/create-domain-skill/SKILL.md). Agents
+pick up new skills from this table.
 
 ## Work item files
 
@@ -117,13 +132,15 @@ Each rule has one home. Skills and agents link to it and do not restate it.
 | Untrusted content, honest results, credentials | This file: How we work |
 | Package boundaries (`MP-*`) | [managed-package](instructions/managed-package.instructions.md) |
 | Apex and Flow rules | [apex](instructions/apex.instructions.md), [flows](instructions/flows.instructions.md) |
+| How a business area works, and its own rules | Its domain skill |
+| How to write a domain skill | [create-domain-skill](skills/create-domain-skill/SKILL.md) and [its template](../docs/domain-skill-template.md) |
 | What a role may do | Its agent file: tools and limits only |
 
 ## Repository map
 
 - `work-items/<id>-<slug>/`: work item files. See [work-items/README.md](../work-items/README.md).
 - `force-app/`: Salesforce DX source. `manifest/`: manifests for removals.
-- `docs/package-concept.md`: the package domain map. `docs/package-constraints.md`: known package
+- `docs/package-concept.md`: a short map of the package and its areas. `docs/package-constraints.md`: known package
   behavior. Read both when designing or when package behavior matters.
 - `.github/agents/`: `designer`, `developer`, `reviewer`, `git-agent`, `design-loop`,
   `dev-loop`.

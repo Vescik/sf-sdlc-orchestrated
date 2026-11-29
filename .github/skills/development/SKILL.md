@@ -35,8 +35,9 @@ first ([solution-design](../solution-design/SKILL.md)).
 
 ## Salesforce and package rules
 
-- Apply the Implementation section of each matching domain skill (table in the workspace
-  instructions). Data steps they name become `manual:` entries in `acceptance-trace.md`.
+- Before you plan or edit, including for a small change, read the matching domain skills (Domain
+  skills in `.github/copilot-instructions.md`). Apply their Implementation sections, if any. Data
+  steps they name become `manual:` entries in `acceptance-trace.md`.
 - Apex follows `apex.instructions.md`; Flows follow `flows.instructions.md`. Tie tests to the
   acceptance criteria: outcome assertions for Apex; a scenario, bulk, and fault test plan for Flows.
 - When you create or change a component with a top-level `description` for a User Story or Bug, add

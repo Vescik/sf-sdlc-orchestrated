@@ -24,11 +24,22 @@ dirty. When a step ends, print one row of this table, and repeat the whole table
 
 ## Start
 
-1. Find `work-items/<ID>-*/`. Check: `ado-context.md` exists, the request names the chosen option
-   (or `overview.md` records it), the branch `work-item/<ID>-<slug>`, and an empty
-   `git status --porcelain`. Any check fails: report it and stop. No option chosen: tell the human
-   to get the options from `@designer design work item <ID>` (or `... AC-<n> of work item <ID>`)
-   first.
+1. **Prepare.** `git status --porcelain` must be empty. If not, report it and stop. Then check
+   what is missing:
+   - **Snapshot:** you are not on a `work-item/<ID>-*` branch, `work-items/<ID>-*/ado-context.md`
+     is missing, or the request asks to fetch or refresh the ticket.
+   - **Options:** the human has not chosen an option in the request or this chat, and
+     `overview.md` does not record one. If the human gave only a number, you need that option's
+     full text from this chat. If you do not have it, ask for the text and stop.
+
+   Nothing missing: go to Scope. Otherwise start the `designer` subagent **once** with "Called by
+   design-loop: Prepare", the work item ID, any ACs the request names, and only the missing parts.
+   Never use one subagent for the snapshot and another for the options. Do not read other skills,
+   `docs/`, or `force-app/` yourself: the designer does. This call is not a write attempt.
+   - It reports a problem or a question: pass it on and stop.
+   - It returns options: show them in full and stop for the human's choice.
+   - Otherwise: check the snapshot, the branch, and the clean tree yourself, then go to Scope. If
+     a check fails, report it and stop.
 2. **Scope.** Take the mode from the request. A request that fits neither mode, or both, stops
    with `NEEDS HUMAN`.
 
@@ -47,9 +58,9 @@ dirty. When a step ends, print one row of this table, and repeat the whole table
 ## Loop
 
 1. **Write.** Start the `designer` subagent with: the work item ID, "Called by design-loop", the
-   mode, the chosen option, the ACs in scope, and on a later attempt the exact findings from the
-   last step. It writes or fixes the design files and commits. Check with `git log -1` that a new
-   commit exists. No commit: count the attempt, record it, and repeat only with a reason the
+   mode, the full text of the chosen option (not only its number), the ACs in scope, and on a
+   later attempt the exact findings from the last step. It writes or fixes the design files and
+   commits. Check with `git log -1` that a new commit exists. No commit: count the attempt, record it, and repeat only with a reason the
    designer named.
 2. **Structure.** Check the files yourself, by reading them:
    - all four files exist: `overview.md`, `components.md`, `flows.md`, `ac-coverage.md`, each
